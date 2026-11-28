@@ -1,0 +1,18 @@
+services:
+  lab:
+    build: .
+    container_name: spark-lab3
+    hostname: lab
+    working_dir: /workspace
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    volumes:
+      - .:/workspace
+      - hdfs-data:/home/hadoop/hdfs
+    command: ["/usr/local/bin/start-lab3.sh"]
+    stdin_open: true
+    tty: true
+
+volumes:
+  hdfs-data:
